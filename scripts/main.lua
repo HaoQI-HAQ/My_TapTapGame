@@ -106,7 +106,7 @@ end
 -- 屏幕切换
 -- ============================================================================
 local screenTitles = {
-    select_mode = "选择模式", select_workplace = "赴宴准备", select_character = "身份档案", day_start = "今日手记",
+    select_mode = "选择模式", opening_prototype = "五分钟剧情原型", select_workplace = "赴宴准备", select_character = "身份档案", day_start = "今日手记",
     rest_day = "休息日", select_restaurant = "挑选场地", select_drink_type = "挑选酒类",
     select_drink_brand = "挑选品牌", select_dish = "挑选菜品", playing = "饭局进行中",
     day_result = "散席复盘", game_over = "旅程结束", dice_demo = "摇骰练习", art_gallery = "人物图鉴",
@@ -119,7 +119,8 @@ local function WithNavigation(content, screenName)
             GameLogic.Reset()
             SwitchScreen("menu")
         end
-        if screenName == "dice_demo" or screenName == "art_gallery" or screenName == "game_over" then
+        if screenName == "dice_demo" or screenName == "art_gallery" or screenName == "game_over"
+            or screenName == "opening_prototype" or screenName == "select_mode" then
             leave()
         else
             Preferences.ConfirmReturn(leave)
@@ -147,6 +148,8 @@ function SwitchScreen(screenName)
         newRoot = Screens.CreateMainMenu()
     elseif screenName == "select_mode" then
         newRoot = Screens.CreateModeSelect()
+    elseif screenName == "opening_prototype" then
+        newRoot = Screens.CreateOpeningPrototype()
     elseif screenName == "select_workplace" then
         newRoot = Screens.CreateWorkplaceSelect()
     elseif screenName == "select_character" then

@@ -5,6 +5,7 @@ local GameData = require("Data.GameData")
 local Art = require("UI.ArtTheme")
 local Playing = require("UI.Playing")
 local MainMenu = require("UI.MainMenu")
+local OpeningPrototype = require("UI.OpeningPrototype")
 local Screens = {}
 local C, A = Art.C, Art.Assets
 ---@type fun(screenName: string)?
@@ -143,8 +144,22 @@ function Screens.CreateModeSelect()
             end, mode.id ~= "onwork", {width = "100%", minHeight = 52, id = "mode_" .. mode.id}),
         }, {padding = 22, gap = 14, minWidth = 0})
     end
-    return Sheet("今晚，以什么心态入席？", "两种模式共用同一套流程，但「什么算表现好」完全不同。",
-        {UI.SimpleGrid {width = "100%", minColumnWidth = 380, gap = 18, children = cards}})
+    local prototype = Art.Paper({
+        Art.Title("先看一个故事", 20, C.ink, {width = "100%"}),
+        Art.Text("5 分钟剧情原型 · 刚转正的新人，在饭局上看见同级同事被上级越界对待。你会怎么做？每个选择都会改变她对你的信任和接下来的剧情。", 13,
+            C.muted, {width = "100%", lineHeight = 1.7}),
+        Art.Button("试玩：饭局目击  →", function()
+            GameLogic.Reset()
+            OpeningPrototype.Reset()
+            Navigate("opening_prototype")
+        end, false, {width = "100%", minHeight = 54, id = "start_story_prototype"}),
+    }, {padding = 20, gap = 10, minWidth = 0})
+    return Sheet("今晚，以什么心态入席？", "先选正式模式，或先体验一段独立的五分钟剧情。",
+        {UI.SimpleGrid {width = "100%", minColumnWidth = 380, gap = 18, children = cards}, prototype})
+end
+
+function Screens.CreateOpeningPrototype()
+    return OpeningPrototype.Create(Navigate)
 end
 
 local workplaceScenes = {internet = "craftbeer", state = "biz_chinese", realestate = "dapaidang",

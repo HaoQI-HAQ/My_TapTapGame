@@ -61,3 +61,6 @@ ui_preferences.json
 # Delivery archives: contents already committed as loose files; the largest
 # exceeds GitHub's 100 MB per-file limit. Rebuild with the packaging script.
 assets/image/Art/References/ui_dual_platform_20261016/09_package/
+
+# Maker 默认忽略规则（自动补充；平台内容不应提交）
+/.cache/
